@@ -255,6 +255,10 @@
         text-align: center;
     }
 
+    footer a {
+        color: #7dd3fc;
+    }
+
     .card-container {
         display: flex;
         flex-wrap: wrap;
@@ -324,6 +328,10 @@
         border-radius: 6px;
         background: #161c2766;
         object-fit: cover;
+    }
+
+    .activity-preview {
+        object-position: top;
     }
 
     .contact-links {
