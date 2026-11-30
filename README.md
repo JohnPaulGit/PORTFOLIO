@@ -7,15 +7,16 @@ A personal portfolio for John Paul E. Cedenio, a second-year BSIT student and as
 - **Home** — Introduction, skills, hobbies, and achievements.
 - **About** — Background, education, training, and tools.
 - **Projects** — Featured web and software projects, plus coursework activities.
-- **Contact** — Email, GitHub, location, and a button to copy my phone number.
+- **Contact** — Email, GitHub, location, a copy-phone button, and an interactive map of nearby places.
 
 ## Built with
 
 - HTML
 - CSS
 - JavaScript
+- Leaflet with OpenStreetMap tiles
 
-The site uses the Inter and Space Grotesk fonts from Google Fonts. An internet connection is needed to load them; otherwise, the browser uses its sans-serif fallback.
+The site uses Inter and Space Grotesk from Google Fonts, and Leaflet with OpenStreetMap tiles for the map. An internet connection is needed for these external resources.
 
 ## View locally
 
