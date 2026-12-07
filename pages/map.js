@@ -119,8 +119,8 @@ const locations = [
         id: "12",
         name: "Bureau of Fire Protection (BFP) Manolo Fortich",
         description: "Municipal fire station in Tankulan, Manolo Fortich, Bukidnon.",
-        lat: 8.369387036424891, 
-        lng: 124.86784698297804,
+        lat: 8.369319368490444, 
+        lng: 124.86796768236592,
         zoom: 18,
         type: "fire"
     }

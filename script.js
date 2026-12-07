@@ -2,7 +2,34 @@
 function copyPhone() {
     const button = document.getElementById("phone-btn");
     const phoneNumber = "+639057768680";
+    // Copy email address to clipboard on Contact page
+    function copyEmail() {
+        const button = document.getElementById("email-btn");
+        const emailAddress = "johnpaulzuzu@gmail.com";
 
+        function showCopiedMessage() {
+            button.textContent = "Email Copied!";
+            setTimeout(() => {
+                button.textContent = "Copy Email";
+            }, 2000);
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(emailAddress).then(showCopiedMessage).catch(fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+
+        function fallbackCopy() {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = emailAddress;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+            showCopiedMessage();
+        }
+    }
     function showCopiedMessage() {
         button.textContent = "Copied to Clipboard!";
         setTimeout(() => {
