@@ -600,6 +600,52 @@ h2 {
     box-shadow: 0 6px 18px rgba(125, 211, 252, 0.16);
 }
 
+.contact-btn-group {
+    display: inline-flex;
+    align-items: stretch;
+    border: 1px solid #263042;
+    border-radius: 8px;
+    background: rgba(13, 17, 23, 0.78);
+    overflow: hidden;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-btn-group:hover {
+    transform: translateY(-2px);
+    border-color: #7dd3fc;
+    box-shadow: 0 6px 18px rgba(125, 211, 252, 0.16);
+}
+
+.contact-btn-main,
+.contact-btn-copy {
+    padding: 12px 16px;
+    border: none;
+    background: transparent;
+    color: #e2e8f0;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.contact-btn-main {
+    flex: 1;
+}
+
+.contact-btn-copy {
+    border-left: 1px solid #263042;
+    color: #7dd3fc;
+    font-size: 13px;
+}
+
+.contact-btn-main:hover,
+.contact-btn-copy:hover {
+    color: #7dd3fc;
+    background: rgba(125, 211, 252, 0.1);
+}
+
 #backToTop {
     position: fixed;
     right: 22px;
@@ -690,6 +736,11 @@ footer a {
 
     .card,
     .contact-btn {
+        width: 100%;
+    }
+    .card,
+    .contact-btn,
+    .contact-btn-group {
         width: 100%;
     }
 }

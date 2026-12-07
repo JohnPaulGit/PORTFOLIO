@@ -1,51 +1,28 @@
-// Copy phone number to clipboard on Contact page
-function copyPhone() {
-    const button = document.getElementById("phone-btn");
-    const phoneNumber = "+639057768680";
-    // Copy email address to clipboard on Contact page
-    function copyEmail() {
-        const button = document.getElementById("email-btn");
-        const emailAddress = "johnpaulzuzu@gmail.com";
+// Copy text to clipboard and temporarily update the clicked button label
+function copyText(button, text, copiedLabel = "Copied!") {
+    if (button.dataset.copying === "true") return;
 
-        function showCopiedMessage() {
-            button.textContent = "Email Copied!";
-            setTimeout(() => {
-                button.textContent = "Copy Email";
-            }, 2000);
-        }
+    const originalText = button.textContent;
 
-        if (navigator.clipboard && window.isSecureContext) {
-            navigator.clipboard.writeText(emailAddress).then(showCopiedMessage).catch(fallbackCopy);
-        } else {
-            fallbackCopy();
-        }
-
-        function fallbackCopy() {
-            const tempInput = document.createElement("textarea");
-            tempInput.value = emailAddress;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand("copy");
-            document.body.removeChild(tempInput);
-            showCopiedMessage();
-        }
-    }
     function showCopiedMessage() {
-        button.textContent = "Copied to Clipboard!";
+        button.dataset.copying = "true";
+        button.textContent = copiedLabel;
+
         setTimeout(() => {
-            button.textContent = "Phone: +63-905-776-8680";
+            button.textContent = originalText;
+            delete button.dataset.copying;
         }, 2000);
     }
 
     if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(phoneNumber).then(showCopiedMessage).catch(fallbackCopy);
+        navigator.clipboard.writeText(text).then(showCopiedMessage).catch(fallbackCopy);
     } else {
         fallbackCopy();
     }
 
     function fallbackCopy() {
         const tempInput = document.createElement("textarea");
-        tempInput.value = phoneNumber;
+        tempInput.value = text;
         document.body.appendChild(tempInput);
         tempInput.select();
         document.execCommand("copy");

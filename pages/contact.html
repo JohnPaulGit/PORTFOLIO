@@ -42,16 +42,21 @@
                 and GitHub.</p>
 
             <div class="contact-links">
-                <button type="button" id="phone-btn" class="contact-btn" onclick="copyPhone()">
+                <button type="button" class="contact-btn" onclick="copyText(this, '+639057768680', 'Phone Copied!')">
                     Phone: +63-905-776-8680
                 </button>
-                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=johnpaulzuzu@gmail.com&su=Portfolio%20Inquiry"
-                    target="_blank" rel="noopener noreferrer" class="contact-btn">
-                    Email via Gmail: johnpaulzuzu@gmail.com
-                </a>
-                <button type="button" id="email-btn" class="contact-btn" onclick="copyEmail()">
-                    Copy Email
-                </button>
+
+                <div class="contact-btn-group">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=johnpaulzuzu@gmail.com&su=Portfolio%20Inquiry"
+                        target="_blank" rel="noopener noreferrer" class="contact-btn-main">
+                        Email: johnpaulzuzu@gmail.com
+                    </a>
+                    <button type="button" class="contact-btn-copy" title="Copy email address"
+                        onclick="copyText(this, 'johnpaulzuzu@gmail.com', 'Copied!')">
+                        Copy
+                    </button>
+                </div>
+
                 <a href="https://github.com/JohnPaulGit" target="_blank" rel="noopener noreferrer" class="contact-btn">
                     GitHub: JohnPaulGit
                 </a>
