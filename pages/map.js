@@ -110,8 +110,8 @@ const locations = [
         id: "11",
         name: "Manolo Fortich Municipal Police Station",
         description: "Municipal police station in Tankulan, Manolo Fortich, Bukidnon.",
-        lat: 8.3692,
-        lng: 124.8648,
+        lat: 8.369509104031051, 
+        lng: 124.8680696063143,
         zoom: 18,
         type: "police"
     },
@@ -119,8 +119,8 @@ const locations = [
         id: "12",
         name: "Bureau of Fire Protection (BFP) Manolo Fortich",
         description: "Municipal fire station in Tankulan, Manolo Fortich, Bukidnon.",
-        lat: 8.3695,
-        lng: 124.8646,
+        lat: 8.369387036424891, 
+        lng: 124.86784698297804,
         zoom: 18,
         type: "fire"
     }
