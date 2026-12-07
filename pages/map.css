@@ -8,22 +8,64 @@
     font-family: 'Space Grotesk', sans-serif;
 }
 
-.map-widget > p {
-    margin-bottom: 18px;
+.map-widget>p {
+    margin-bottom: 14px;
     color: #94a3b8;
 }
 
+.map-widget .map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+    margin-bottom: 18px;
+    padding: 10px 14px;
+    border: 1px solid #263042;
+    border-radius: 8px;
+    background: rgba(13, 17, 23, 0.72);
+    font-size: 13px;
+    color: #cbd5e1;
+}
+
+.map-widget .map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.map-widget .legend-home {
+    padding: 3px 10px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    color: #7dd3fc;
+    font-weight: 600;
+}
+
+.map-widget .legend-dot {
+    display: inline-block;
+    width: 12px !important;
+    height: 12px !important;
+    border-width: 2px !important;
+    animation: none !important;
+    box-shadow: none !important;
+}
+
 .map-widget .search-container {
-    position: relative;
     display: flex;
     gap: 8px;
     max-width: 600px;
     margin-bottom: 18px;
 }
 
-.map-widget #locationSearch {
+.map-widget .search-input-wrap {
+    position: relative;
     flex: 1;
     min-width: 0;
+}
+
+.map-widget #locationSearch {
+    width: 100%;
     padding: 12px 14px;
     border: 1px solid #263042;
     border-radius: 8px;
@@ -37,7 +79,7 @@
     border: 1px solid #263042;
     border-radius: 8px;
     color: #e2e8f0;
-    background: #161c2766;
+    background: rgba(22, 28, 39, 0.75);
     cursor: pointer;
 }
 
@@ -49,9 +91,9 @@
 
 .map-widget .search-results {
     position: absolute;
-    z-index: 10;
-    top: 100%;
-    right: 68px;
+    z-index: 20;
+    top: calc(100% + 4px);
+    right: 0;
     left: 0;
     display: none;
     max-height: 250px;
@@ -105,21 +147,47 @@
     z-index: 1;
 }
 
-.map-widget .nbsc-marker,
-.map-widget .jollibee-marker,
+@keyframes homePulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.35), 0 0 14px rgba(56, 189, 248, 0.85);
+    }
+
+    50% {
+        box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 0 18px rgba(56, 189, 248, 0.95);
+    }
+}
+
+/* Highlighted Home Marker */
+.map-widget .home-marker {
+    width: 30px;
+    height: 30px;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+    background: #38bdf8;
+    animation: homePulse 2s infinite;
+}
+
+/* Category Markers */
+.map-widget .school-marker,
+.map-widget .food-marker,
 .map-widget .church-marker,
-.map-widget .sample-marker {
-    width: 25px;
-    height: 25px;
-    border: 3px solid white;
+.map-widget .store-marker,
+.map-widget .venue-marker,
+.map-widget .police-marker,
+.map-widget .fire-marker {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #ffffff;
     border-radius: 50%;
 }
 
-.map-widget .nbsc-marker {
+.map-widget .school-marker {
     background: #16a34a;
 }
 
-.map-widget .jollibee-marker {
+.map-widget .food-marker {
     background: #dc2626;
 }
 
@@ -127,8 +195,20 @@
     background: #2563eb;
 }
 
-.map-widget .sample-marker {
+.map-widget .store-marker {
+    background: #9333ea;
+}
+
+.map-widget .venue-marker {
     background: #f59e0b;
+}
+
+.map-widget .police-marker {
+    background: #4f46e5;
+}
+
+.map-widget .fire-marker {
+    background: #ea580c;
 }
 
 .map-widget .leaflet-popup-content {
@@ -155,7 +235,7 @@
     border: 1px solid #263042;
     border-radius: 8px;
     color: #e2e8f0;
-    background: #161c2766;
+    background: rgba(22, 28, 39, 0.75);
     font: inherit;
     cursor: pointer;
 }

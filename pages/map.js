@@ -1,12 +1,9 @@
-
 /* ========================================
 1. INITIALIZE THE MAP
 ======================================== */
 
-// Create the Leaflet map
 const map = L.map("mymap");
 
-// Set OpenStreetMap as the tile layer
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
     attribution:
@@ -18,9 +15,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 2. PINNED LOCATIONS
 ======================================== */
 
-// Store all locations in an array
 const locations = [
-
     {
         id: "1",
         name: "Northern Bukidnon State College",
@@ -30,7 +25,6 @@ const locations = [
         zoom: 18,
         type: "school"
     },
-
     {
         id: "2",
         name: "Jollibee Manolo Fortich",
@@ -38,9 +32,8 @@ const locations = [
         lat: 8.3674375,
         lng: 124.8654375,
         zoom: 18,
-        type: "restaurant"
+        type: "food"
     },
-
     {
         id: "3",
         name: "Our Lady of Immaculate Conception Parish Church",
@@ -56,8 +49,8 @@ const locations = [
         description: "John Paul Zuzu's home in Manolo Fortich, Bukidnon.",
         lat: 8.375912,
         lng: 124.865462,
-        zoom: 16,
-        type: "sample"
+        zoom: 17,
+        type: "home"
     },
     {
         id: "5",
@@ -66,7 +59,7 @@ const locations = [
         lat: 8.374137407611375,
         lng: 124.86577561500798,
         zoom: 16,
-        type: "sample"
+        type: "venue"
     },
     {
         id: "6",
@@ -75,7 +68,7 @@ const locations = [
         lat: 8.367420304760142,
         lng: 124.86716341674602,
         zoom: 16,
-        type: "sample"
+        type: "store"
     },
     {
         id: "7",
@@ -84,7 +77,7 @@ const locations = [
         lat: 8.36190046127976,
         lng: 124.8655217643684,
         zoom: 16,
-        type: "sample"
+        type: "store"
     },
     {
         id: "8",
@@ -93,7 +86,7 @@ const locations = [
         lat: 8.376798761862064,
         lng: 124.86411100874064,
         zoom: 16,
-        type: "sample"
+        type: "venue"
     },
     {
         id: "9",
@@ -102,7 +95,7 @@ const locations = [
         lat: 8.365966614387956,
         lng: 124.86604452659832,
         zoom: 16,
-        type: "sample"
+        type: "food"
     },
     {
         id: "10",
@@ -111,9 +104,26 @@ const locations = [
         lat: 8.367635159911966,
         lng: 124.8648128360654,
         zoom: 16,
-        type: "sample"
+        type: "food"
+    },
+    {
+        id: "11",
+        name: "Manolo Fortich Municipal Police Station",
+        description: "Municipal police station in Tankulan, Manolo Fortich, Bukidnon.",
+        lat: 8.3692,
+        lng: 124.8648,
+        zoom: 18,
+        type: "police"
+    },
+    {
+        id: "12",
+        name: "Bureau of Fire Protection (BFP) Manolo Fortich",
+        description: "Municipal fire station in Tankulan, Manolo Fortich, Bukidnon.",
+        lat: 8.3695,
+        lng: 124.8646,
+        zoom: 18,
+        type: "fire"
     }
-
 ];
 
 
@@ -121,86 +131,51 @@ const locations = [
 3. CUSTOM MARKER ICONS
 ======================================== */
 
-// NBSC marker icon
-const nbscIcon = L.divIcon({
-    className: "",
-    html: '<div class="nbsc-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
+function createMarkerIcon(className, size = 24) {
+    const half = size / 2;
+    return L.divIcon({
+        className: "",
+        html: `<div class="${className}"></div>`,
+        iconSize: [size, size],
+        iconAnchor: [half, half],
+        popupAnchor: [0, -half]
+    });
+}
 
-// Jollibee marker icon
-const jollibeeIcon = L.divIcon({
-    className: "",
-    html: '<div class="jollibee-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
-
-// Church marker icon
-const churchIcon = L.divIcon({
-    className: "",
-    html: '<div class="church-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
-
-// General location marker icon
-const sampleIcon = L.divIcon({
-    className: "",
-    html: '<div class="sample-marker"></div>',
-    iconSize: [25, 25],
-    iconAnchor: [12, 12],
-    popupAnchor: [0, -12]
-});
+const markerIcons = {
+    home: createMarkerIcon("home-marker", 30),
+    school: createMarkerIcon("school-marker"),
+    food: createMarkerIcon("food-marker"),
+    church: createMarkerIcon("church-marker"),
+    store: createMarkerIcon("store-marker"),
+    venue: createMarkerIcon("venue-marker"),
+    police: createMarkerIcon("police-marker"),
+    fire: createMarkerIcon("fire-marker")
+};
 
 
 /* ========================================
 4. CREATE MAP MARKERS
 ======================================== */
 
-// Store marker references
 const markers = [];
-
-// Get the dropdown element
 const locationDropdown = document.getElementById("locationDropdown");
 
-// Create a marker for every location
-locations.forEach(function(location) {
+locations.forEach(function (location) {
+    const selectedIcon = markerIcons[location.type] || markerIcons.venue;
+    const isHome = location.type === "home";
 
-    // Select the appropriate marker icon
-    let selectedIcon;
+    const marker = L.marker([location.lat, location.lng], {
+        icon: selectedIcon,
+        zIndexOffset: isHome ? 1000 : 0
+    }).addTo(map);
 
-    if (location.type === "school") {
-        selectedIcon = nbscIcon;
-    } else if (location.type === "restaurant") {
-        selectedIcon = jollibeeIcon;
-    } else if (location.type === "church") {
-        selectedIcon = churchIcon;
-    } else {
-        selectedIcon = sampleIcon;
-    }
-
-    // Create marker
-    const marker = L.marker(
-        [location.lat, location.lng],
-        {
-            icon: selectedIcon
-        }
-    ).addTo(map);
-
-    // Create popup content
     const popupContent = `
         <div>
             <div class="popup-title">
                 ${location.name}
             </div>
-
             <p>${location.description}</p>
-
             <small>
                 Latitude: ${location.lat}<br>
                 Longitude: ${location.lng}
@@ -208,21 +183,17 @@ locations.forEach(function(location) {
         </div>
     `;
 
-    // Attach popup to marker
     marker.bindPopup(popupContent);
 
-    // Save marker and location information
     markers.push({
         marker: marker,
         location: location
     });
 
-    // Add location to dropdown
     const option = document.createElement("option");
     option.value = location.id;
-    option.textContent = location.name;
+    option.textContent = isHome ? `${location.name} (Home)` : location.name;
     locationDropdown.appendChild(option);
-
 });
 
 
@@ -230,14 +201,12 @@ locations.forEach(function(location) {
 5. DISPLAY ALL LOCATIONS
 ======================================== */
 
-// Get all marker coordinates
 const locationBounds = L.latLngBounds(
-    locations.map(function(location) {
+    locations.map(function (location) {
         return [location.lat, location.lng];
     })
 );
 
-// Automatically adjust map to show all markers
 map.fitBounds(locationBounds, {
     padding: [60, 60],
     maxZoom: 15
@@ -249,37 +218,24 @@ map.fitBounds(locationBounds, {
 ======================================== */
 
 function findLocation(locationId) {
-
-    // Find selected location
-    const selected = markers.find(function(item) {
+    const selected = markers.find(function (item) {
         return item.location.id === locationId;
     });
 
-    // Stop if location does not exist
     if (!selected) {
         return;
     }
 
-    
-
-    // Get selected location coordinates
-    const lat = selected.location.lat;
-    const lng = selected.location.lng;
-    const zoom = selected.location.zoom;
-
-    // Move map to the selected location
     map.flyTo(
-        [lat, lng],
-        zoom,
+        [selected.location.lat, selected.location.lng],
+        selected.location.zoom,
         {
             animate: true,
             duration: 1.5
         }
     );
 
-    // Open the selected marker popup
     selected.marker.openPopup();
-
 }
 
 
@@ -287,16 +243,11 @@ function findLocation(locationId) {
 7. LOCATION DROPDOWN
 ======================================== */
 
-// Detect dropdown selection
-locationDropdown.addEventListener("change", function() {
-
+locationDropdown.addEventListener("change", function () {
     const locationId = this.value;
-
-    // Find and display selected location
     if (locationId !== "") {
         findLocation(locationId);
     }
-
 });
 
 
@@ -304,83 +255,50 @@ locationDropdown.addEventListener("change", function() {
 8. SEARCH PINNED LOCATIONS
 ======================================== */
 
-// Get search elements
 const searchInput = document.getElementById("locationSearch");
 const searchResults = document.getElementById("searchResults");
 const clearSearch = document.getElementById("clearSearch");
 
-// Search when the user types
-searchInput.addEventListener("input", function() {
-
-    // Get search keyword
+searchInput.addEventListener("input", function () {
     const searchText = this.value.toLowerCase().trim();
-
-    // Clear previous results
     searchResults.innerHTML = "";
 
-    // Hide results if input is empty
     if (searchText === "") {
         searchResults.style.display = "none";
         return;
     }
 
-    // Search location names and descriptions
-    const filteredLocations = markers.filter(function(item) {
-
+    const filteredLocations = markers.filter(function (item) {
         const name = item.location.name.toLowerCase();
         const description = item.location.description.toLowerCase();
-
-        return (
-            name.includes(searchText) ||
-            description.includes(searchText)
-        );
-
+        return name.includes(searchText) || description.includes(searchText);
     });
 
-    // Display message if no location is found
     if (filteredLocations.length === 0) {
-
         const noResult = document.createElement("div");
         noResult.className = "no-results";
         noResult.textContent = "No pinned location found.";
-
         searchResults.appendChild(noResult);
         searchResults.style.display = "block";
-
         return;
     }
 
-    // Display matching locations
-    filteredLocations.forEach(function(item) {
-
+    filteredLocations.forEach(function (item) {
         const result = document.createElement("div");
         result.className = "search-result-item";
         result.textContent = item.location.name;
 
-        // Select a search result
-        result.addEventListener("click", function() {
-
-            // Zoom to selected location
+        result.addEventListener("click", function () {
             findLocation(item.location.id);
-
-            // Update dropdown selection
             locationDropdown.value = item.location.id;
-
-            // Display selected location in search bar
             searchInput.value = item.location.name;
-
-            // Hide search results
             searchResults.style.display = "none";
-
         });
 
         searchResults.appendChild(result);
-
     });
 
-    // Show search results
     searchResults.style.display = "block";
-
 });
 
 
@@ -388,20 +306,11 @@ searchInput.addEventListener("input", function() {
 9. CLEAR SEARCH
 ======================================== */
 
-clearSearch.addEventListener("click", function() {
-
-    // Clear search field
+clearSearch.addEventListener("click", function () {
     searchInput.value = "";
-
-    // Hide search results
     searchResults.style.display = "none";
-
-    // Remove previous search results
     searchResults.innerHTML = "";
-
-    // Return focus to search field
     searchInput.focus();
-
 });
 
 
@@ -409,13 +318,10 @@ clearSearch.addEventListener("click", function() {
 10. HIDE SEARCH RESULTS
 ======================================== */
 
-// Hide results when clicking outside search area
-document.addEventListener("click", function(event) {
-
+document.addEventListener("click", function (event) {
     if (!event.target.closest(".search-container")) {
         searchResults.style.display = "none";
     }
-
 });
 
 
@@ -425,11 +331,8 @@ document.addEventListener("click", function(event) {
 
 const zoomOutBtn = document.getElementById("zoomOutBtn");
 
-zoomOutBtn.addEventListener("click", function() {
-
-    // Zoom out one level
+zoomOutBtn.addEventListener("click", function () {
     map.zoomOut();
-
 });
 
 
@@ -439,27 +342,20 @@ zoomOutBtn.addEventListener("click", function() {
 
 const showAllBtn = document.getElementById("showAllBtn");
 
-showAllBtn.addEventListener("click", function() {
-
-    // Display all pinned locations
+showAllBtn.addEventListener("click", function () {
     map.fitBounds(locationBounds, {
         padding: [60, 60],
         maxZoom: 15
     });
 
-    // Reset dropdown
     locationDropdown.value = "";
-
-    // Clear search
     searchInput.value = "";
     searchResults.innerHTML = "";
     searchResults.style.display = "none";
 
-    // Clear active project card highlight
-    document.querySelectorAll(".project-card[data-location-id]").forEach(function(card) {
+    document.querySelectorAll(".project-card[data-location-id]").forEach(function (card) {
         card.classList.remove("active-card");
     });
-
 });
 
 
@@ -467,13 +363,11 @@ showAllBtn.addEventListener("click", function() {
 13. RESPONSIVE MAP
 ======================================== */
 
-// Refresh map dimensions after page loads
-window.addEventListener("load", function() {
+window.addEventListener("load", function () {
     map.invalidateSize();
 });
 
-// Refresh map dimensions when window resizes
-window.addEventListener("resize", function() {
+window.addEventListener("resize", function () {
     map.invalidateSize();
 });
 
@@ -485,17 +379,14 @@ window.addEventListener("resize", function() {
 const projectCards = document.querySelectorAll(".project-card[data-location-id]");
 const mapElement = document.getElementById("mymap");
 
-projectCards.forEach(function(card) {
-
-    card.addEventListener("click", function(event) {
-
-        // Allow links and buttons inside the card to work normally
+projectCards.forEach(function (card) {
+    card.addEventListener("click", function (event) {
         if (event.target.closest("a, button")) {
             return;
         }
 
         const locationId = card.dataset.locationId;
-        const matchedItem = markers.find(function(item) {
+        const matchedItem = markers.find(function (item) {
             return item.location.id === locationId;
         });
 
@@ -503,10 +394,8 @@ projectCards.forEach(function(card) {
             return;
         }
 
-        // Sync dropdown selection
         locationDropdown.value = locationId;
 
-        // Scroll smoothly to the map and fly to the pin
         if (mapElement) {
             mapElement.scrollIntoView({
                 behavior: "smooth",
@@ -516,7 +405,5 @@ projectCards.forEach(function(card) {
 
         map.invalidateSize();
         findLocation(locationId);
-
     });
-
 });

@@ -5,12 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>John Paul E. Cedenio | Home</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body class="home-bg">
+
+    <!-- Navigation -->
     <div class="page-hero">
         <nav>
             <a href="index.html" class="logo">🌐︎</a>
@@ -23,23 +26,52 @@
         </nav>
     </div>
 
-
+    <!-- Profile Header -->
     <header>
         <div class="profile-text">
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>2nd Year BSIT | Northern Bukidnon State College</span>
+            </div>
+
             <h1>John Paul E. Cedenio</h1>
-            <h3>2nd Year BSIT Student</h3>
-            <p>Aspiring Web & Software Developer</p>
+            <h3>2nd Year BSIT Student | Aspiring Web &amp; Software Developer</h3>
+            <p>
+                Hi, I'm John Paul, an Information Technology student from Manolo Fortich, Bukidnon. I build responsive
+                web pages, interactive JavaScript activities, and Java desktop applications as part of my BSIT
+                coursework and personal practice.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="pages/projects.html" class="btn-primary">View My Projects</a>
+                <a href="pages/about.html" class="btn-outline">More About Me</a>
+            </div>
         </div>
+
         <img src="assets/images/Profile_Me.jpg" alt="John Paul E. Cedenio" class="profile-image">
     </header>
 
-    <section>
+    <!-- Current Focus -->
+    <section class="reveal">
+        <h2>Current Focus</h2>
+        <p class="subtext">What I am studying and building right now.</p>
+        <p>
+            As a second-year Bachelor of Science in Information Technology (BSIT) student, I focus on learning
+            programming by building practical projects step by step. This portfolio brings together my progress across
+            HTML and CSS layouts, event-driven JavaScript exercises, API integration, and object-oriented Java programs
+            in NetBeans.
+        </p>
+    </section>
+
+    <!-- Skills Overview -->
+    <section class="reveal">
         <h2>Skills Overview</h2>
-        <p class="subtext">Core areas I am actively developing as a 2nd-year BSIT student.</p>
+        <p class="subtext">Core areas I am actively practicing as a 2nd-year BSIT student.</p>
+
         <div class="skills-list">
             <div class="skill-item">
                 <div class="skill-label">
-                    <span>Software & Web Programming</span>
+                    <span>Software &amp; Web Programming (HTML, CSS, JavaScript, Java)</span>
                     <span>20%</span>
                 </div>
                 <div class="bar-track">
@@ -49,7 +81,7 @@
 
             <div class="skill-item">
                 <div class="skill-label">
-                    <span>Analytical & Critical Thinking</span>
+                    <span>Analytical &amp; Critical Thinking</span>
                     <span>35%</span>
                 </div>
                 <div class="bar-track">
@@ -59,7 +91,7 @@
 
             <div class="skill-item">
                 <div class="skill-label">
-                    <span>Algorithmic Problem Solving</span>
+                    <span>Algorithmic Problem Solving &amp; Data Structures</span>
                     <span>20%</span>
                 </div>
                 <div class="bar-track">
@@ -69,7 +101,7 @@
 
             <div class="skill-item">
                 <div class="skill-label">
-                    <span>UI & Responsive Web Design</span>
+                    <span>UI &amp; Responsive Web Design (Figma &amp; Inkscape)</span>
                     <span>15%</span>
                 </div>
                 <div class="bar-track">
@@ -79,29 +111,93 @@
         </div>
     </section>
 
-    <section>
-        <h2>Hobbies & Interests</h2>
+    <!-- Featured Work Snapshot -->
+    <section class="reveal">
+        <h2>Featured Work</h2>
+        <p class="subtext">A few highlights from my web development and Java coursework.</p>
+
+        <div class="card-container">
+            <div class="card">
+                <span class="tag">Vercel Web App</span>
+                <h3>AniLend</h3>
+                <p>An agricultural equipment rental web interface designed to connect local farmers and equipment
+                    owners.</p>
+                <a href="https://anilend.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Site</a>
+            </div>
+
+            <div class="card">
+                <span class="tag">Vercel Web App</span>
+                <h3>Kape Tankulan</h3>
+                <p>A responsive local coffee shop website built with a dark theme and deployed on Vercel.</p>
+                <a href="https://kapetankulan.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Site</a>
+            </div>
+
+            <div class="card">
+                <span class="tag">Java Desktop App</span>
+                <h3>Library Book Return Tracker</h3>
+                <p>A NetBeans Java Swing desktop application using data structures and sorting algorithms to track book
+                    returns.</p>
+                <a href="pages/projects.html">See All Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hobbies & Interests -->
+    <section class="reveal">
+        <h2>Hobbies &amp; Interests</h2>
+        <p class="subtext">Things I enjoy doing outside of class hours.</p>
+
+        <div class="chip-grid">
+            <span class="chip">PC Gaming (Steam)</span>
+            <span class="chip">Web &amp; Java Coding</span>
+            <span class="chip">Figma &amp; Inkscape Design</span>
+            <span class="chip">Calisthenics Fitness</span>
+            <span class="chip">PC Optimization</span>
+        </div>
+
+        <br>
+
         <ul class="clean-list">
-            <li>Building clean web layouts and practicing Java programming</li>
-            <li>UI wireframing and digital graphic design</li>
-            <li>Bodyweight fitness and calisthenics training</li>
-            <li>PC optimization and exploring new software tools</li>
+            <li><strong>Video Games:</strong> Playing PC strategy, sandbox, and action games on Steam during free time.
+            </li>
+            <li><strong>Web &amp; Java Development:</strong> Practicing front-end layouts in VS Code and building
+                logic-based programs in NetBeans.</li>
+            <li><strong>UI Wireframing &amp; Vector Art:</strong> Designing interface mockups in Figma and making vector
+                graphics in Inkscape.</li>
+            <li><strong>Fitness &amp; Calisthenics:</strong> Doing regular bodyweight strength and core workouts.</li>
+            <li><strong>PC Optimization:</strong> Managing Windows storage, cleaning unused background apps, and testing
+                lightweight utilities.</li>
         </ul>
     </section>
 
-    <section>
+    <!-- Achievements -->
+    <section class="reveal">
         <h2>Achievements</h2>
+        <p class="subtext">Academic and training milestones so far.</p>
+
         <ul class="clean-list">
-            <li><strong>2026:</strong> 2nd Year BSIT Student at Northern Bukidnon State College</li>
-            <li><strong>2026:</strong> Completed Reserve Officers' Training Corps (ROTC) Training</li>
-            <li><strong>2026:</strong> Built and organized 11+ web, API, and Java coursework projects</li>
+            <li>
+                <strong>2026:</strong> 2nd Year BSIT Student at Northern Bukidnon State College (NBSC).
+            </li>
+            <li>
+                <strong>2026:</strong> Completed Reserve Officers' Training Corps (ROTC) training.
+            </li>
+            <li>
+                <strong>2026:</strong> Built and organized 12+ web, API, and Java coursework projects.
+            </li>
         </ul>
     </section>
 
+    <button id="backToTop" title="Back to top">&uarr;</button>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 John Paul E. Cedenio &bull; BSIT Portfolio &bull; Background: <a href="https://unsplash.com/photos/a-planet-with-clouds-and-water-GBg3jyGS-Ug" target="_blank" rel="noopener noreferrer">Vimal S (Unsplash)</a></p>
+        <p>&copy; 2026 John Paul E. Cedenio &bull; BSIT Portfolio &bull; Background: <a
+                href="https://unsplash.com/photos/a-planet-with-clouds-and-water-GBg3jyGS-Ug" target="_blank"
+                rel="noopener noreferrer">Vimal S (Unsplash)</a></p>
     </footer>
 
+    <script src="script.js"></script>
 
 </body>
 

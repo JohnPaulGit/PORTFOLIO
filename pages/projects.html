@@ -4,12 +4,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects & Activities | John Paul E. Cedenio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Projects &amp; Activities | John Paul E. Cedenio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="../styles.css">
 </head>
 
 <body class="portfolio-bg">
+
+    <!-- Navigation -->
     <div class="page-hero">
         <nav>
             <a href="../index.html" class="logo">🌐︎</a>
@@ -21,148 +25,200 @@
             </div>
         </nav>
     </div>
-    
+
+    <!-- Page Banner -->
     <div class="page-banner">
-        <h1>Projects & Lab Activities</h1>
-        <p>Click any card to open the live Vercel website or local activity file in a new tab.</p>
+        <h1>Projects &amp; Lab Activities</h1>
+        <p>Filter by category or click any card to open the live website or activity file in a new tab.</p>
     </div>
-    <section>
-        <h2>Featured Web & Software Projects</h2>
-        <p class="subtext">Standalone projects hosted on separate Vercel links or GitHub repositories.</p>
+
+    <!-- Category Filter -->
+    <section class="reveal">
+        <h2>Browse by Category</h2>
+        <p class="subtext">Filter my deployed apps, Java software, and coursework labs.</p>
+
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All Work (15)</button>
+            <button type="button" class="filter-btn" data-filter="web">Live Web Apps (2)</button>
+            <button type="button" class="filter-btn" data-filter="java">Java &amp; Desktop (1)</button>
+            <button type="button" class="filter-btn" data-filter="html-css">HTML &amp; CSS Labs (4)</button>
+            <button type="button" class="filter-btn" data-filter="js-api">JavaScript &amp; API Labs (8)</button>
+        </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="reveal project-section">
+        <h2>Featured Web &amp; Software Projects</h2>
+        <p class="subtext">Standalone projects hosted on Vercel or GitHub.</p>
 
         <div class="card-container">
-            <div class="card">
+            <div class="card" data-category="web">
                 <img src="../assets/images/AniLend.png" alt="AniLend Preview" class="card-image">
                 <span class="tag">Event Driven Programming</span>
-                <h3>AniLend – Equipment Rental UI</h3>
+                <h3>AniLend - Equipment Rental UI</h3>
                 <p>Front-end agricultural equipment rental interface built with HTML, CSS, and JavaScript.</p>
-                <a href="https://anilend.vercel.app" target="_blank">Open Live Website</a>
+                <a href="https://anilend.vercel.app" target="_blank" rel="noopener noreferrer">Open Live Website</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/KapeTankulan.png" alt="Second Vercel Project Preview" class="card-image">
+            <div class="card" data-category="web">
+                <img src="../assets/images/KapeTankulan.png" alt="Kape Tankulan Preview" class="card-image">
                 <span class="tag">Elective Web Development</span>
                 <h3>Kape Tankulan</h3>
-                <p>Kape Tankulan is a simple coffee shop website deployed online via Vercel.</p>
-                <a href="https://kapetankulan.vercel.app" target="_blank">Open Live Website</a>
+                <p>A coffee shop website deployed online via Vercel.</p>
+                <a href="https://kapetankulan.vercel.app" target="_blank" rel="noopener noreferrer">Open Live
+                    Website</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/LibraryBookReturnTracker.png" alt="Java Swing Project Preview" class="card-image">
+            <div class="card" data-category="java">
+                <img src="../assets/images/LibraryBookReturnTracker.png" alt="Library Book Return Tracker Preview"
+                    class="card-image">
                 <span class="tag">Data Structures and Algorithms</span>
                 <h3>Library Book Return Tracker</h3>
-                <p>Desktop GUI applications and sorting algorithm implementations built in NetBeans.</p>
-                <a href="https://github.com/JohnPaulGit/Library-Book-Return-Tracker.git" target="_blank">View on GitHub</a>
+                <p>Desktop GUI application and sorting algorithm implementations built in NetBeans.</p>
+                <a href="https://github.com/JohnPaulGit/Library-Book-Return-Tracker.git" target="_blank"
+                    rel="noopener noreferrer">View on GitHub</a>
             </div>
         </div>
     </section>
 
-    <section>
+    <!-- Coursework Activities -->
+    <section class="reveal project-section">
         <h2>Event-Driven Programming Coursework</h2>
-        <p class="subtext">Course activities exploring HTML, CSS, JavaScript, loops, forms, and browser events.</p>
+        <p class="subtext">Course activities covering HTML, CSS, JavaScript, loops, forms, and browser events.</p>
 
         <div class="card-container">
-            <div class="card">
-                <img src="../assets/images/activities/activity1.png" alt="Activity 1 page preview" class="card-image activity-preview">
+            <div class="card" data-category="html-css">
+                <img src="../assets/images/activities/activity1.png" alt="Activity 1 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 01</span>
                 <h3>My First Portfolio Page</h3>
                 <p>A simple first page using basic HTML headings and paragraphs.</p>
-                <a href="../assets/event-activities/event-driven/activity1.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity1.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity2.png" alt="Activity 2 page preview" class="card-image activity-preview">
+            <div class="card" data-category="html-css">
+                <img src="../assets/images/activities/activity2.png" alt="Activity 2 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 02</span>
                 <h3>HTML Lists</h3>
                 <p>Ordered and unordered lists for sketching supplies and vegetables.</p>
-                <a href="../assets/event-activities/event-driven/activity2.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity2.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity3.png" alt="Activity 3 page preview" class="card-image activity-preview">
+            <div class="card" data-category="html-css">
+                <img src="../assets/images/activities/activity3.png" alt="Activity 3 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 03</span>
                 <h3>Table-Based Image Gallery</h3>
                 <p>A gallery layout built with an HTML table and image captions.</p>
-                <a href="../assets/event-activities/event-driven/activity3.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity3.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity4.png" alt="Activity 4 page preview" class="card-image activity-preview">
+            <div class="card" data-category="html-css">
+                <img src="../assets/images/activities/activity4.png" alt="Activity 4 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 04</span>
                 <h3>Iframe Website Layout</h3>
                 <p>A multi-file page layout using navigation links and an iframe.</p>
-                <a href="../assets/event-activities/event-driven/activity4/activity4.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity4/activity4.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity5.png" alt="Activity 5 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity5.png" alt="Activity 5 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 05</span>
                 <h3>JavaScript Alert</h3>
                 <p>A button that demonstrates a basic JavaScript alert dialog.</p>
-                <a href="../assets/event-activities/event-driven/Activity5/index.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/Activity5/index.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity6.png" alt="Activity 6 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity6.png" alt="Activity 6 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 06</span>
                 <h3>JavaScript Prompt</h3>
                 <p>Collects a name with a prompt and displays a response on the page.</p>
-                <a href="../assets/event-activities/event-driven/activity6.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity6.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity7.png" alt="Activity 7 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity7.png" alt="Activity 7 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 07</span>
                 <h3>Arithmetic Operations</h3>
                 <p>A small calculator for addition, subtraction, multiplication, and division.</p>
-                <a href="../assets/event-activities/event-driven/activity7/activity7.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity7/activity7.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity8.png" alt="Activity 8 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity8.png" alt="Activity 8 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 08</span>
                 <h3>JavaScript Loops</h3>
                 <p>Compares for, while, and do-while loops by repeating entered text.</p>
-                <a href="../assets/event-activities/event-driven/activity8/activity8.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity8/activity8.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity9.png" alt="Activity 9 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity9.png" alt="Activity 9 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 09</span>
                 <h3>Random Number Generator</h3>
                 <p>Generates a random number from 1 to 100 and can reset the result.</p>
-                <a href="../assets/event-activities/event-driven/activity9/activity9.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity9/activity9.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity10.png" alt="Activity 10 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity10.png" alt="Activity 10 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 10</span>
                 <h3>HTML DOM Events</h3>
                 <p>Demonstrates mousemove, mouseenter, and mouseover browser events.</p>
-                <a href="../assets/event-activities/event-driven/activity10/activity10.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity10/activity10.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity11.png" alt="Activity 11 page preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity11.png" alt="Activity 11 page preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 11</span>
                 <h3>Random Name Picker</h3>
                 <p>Selects one random name from a list entered by the visitor.</p>
-                <a href="../assets/event-activities/event-driven/activity11/activity11.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity11/activity11.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
 
-            <div class="card">
-                <img src="../assets/images/activities/activity12-api.png" alt="Activity 12 API user directory preview" class="card-image activity-preview">
+            <div class="card" data-category="js-api">
+                <img src="../assets/images/activities/activity12-api.png" alt="Activity 12 API user directory preview"
+                    class="card-image activity-preview">
                 <span class="tag">Activity 12</span>
                 <h3>API Integration: User Directory</h3>
                 <p>Fetches user names, email addresses, and cities from the JSONPlaceholder API.</p>
-                <a href="../assets/event-activities/event-driven/activity12-api/index.html" target="_blank" rel="noopener">Open Activity</a>
+                <a href="../assets/event-activities/event-driven/activity12-api/index.html" target="_blank"
+                    rel="noopener noreferrer">Open Activity</a>
             </div>
         </div>
     </section>
 
+    <button id="backToTop" title="Back to top">&uarr;</button>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2026 John Paul E. Cedenio &bull; BSIT Portfolio &bull; Background: <a href="https://unsplash.com/photos/earth-from-space-with-a-light-streak-BKl2kK4YAbE" target="_blank" rel="noopener noreferrer">Aashish Chandra (Unsplash)</a></p>
+        <p>&copy; 2026 John Paul E. Cedenio &bull; BSIT Portfolio &bull; Background: <a
+                href="https://unsplash.com/photos/earth-from-space-with-a-light-streak-BKl2kK4YAbE" target="_blank"
+                rel="noopener noreferrer">Aashish Chandra (Unsplash)</a></p>
     </footer>
+
+    <script src="../script.js"></script>
 
 </body>
 
